@@ -37,7 +37,8 @@ export default defineNuxtConfig({
       // Cloudflare Web Analytics beacon token (NUXT_PUBLIC_CF_ANALYTICS_TOKEN). Empty = no analytics script.
       cfAnalyticsToken: '',
       // Frozen at build time so structured data and sitemap always agree.
-      buildDate: new Date().toISOString().slice(0, 10),
+      // Full ISO 8601 with timezone: Google rejects a date-only `dateModified`.
+      buildDate: new Date().toISOString(),
     },
   },
 
